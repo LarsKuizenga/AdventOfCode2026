@@ -1,3 +1,3 @@
-﻿using AdventOfCode2026.Day1;
+﻿using AdventOfCode2026.Day2;
 
 new Code().Solve();
