@@ -11,8 +11,10 @@ internal abstract class CodeBase
 
     public void Solve()
     {
-        string[] input = File.ReadAllLines($"../../../Day{DayNumber}/Input.txt");
-        string[] exampleInput = File.ReadAllLines($"../../../Day{DayNumber}/ExampleInput.txt");
+        string dayNumber = DayNumber < 10 ? '0' + DayNumber.ToString() : DayNumber.ToString();
+
+        string[] input = File.ReadAllLines($"../../../Day{dayNumber}/Input.txt");
+        string[] exampleInput = File.ReadAllLines($"../../../Day{dayNumber}/ExampleInput.txt");
 
         PartOne(exampleInput, input);
         PartTwo(exampleInput, input);
