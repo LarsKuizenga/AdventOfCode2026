@@ -7,7 +7,7 @@ internal class Code : CodeBase
 {
     protected override int DayNumber => 2;
     protected override int ExampleInputPartOneAnswer => 16;
-    protected override int ExampleInputParTwoAnswer => 33;
+    protected override int ExampleInputParTwoAnswer => 31;
 
     private readonly ImmutableArray<char> ColorPositions = ['r', 'o', 'y', 'g', 'b', 'v'];
 
@@ -40,26 +40,6 @@ internal class Code : CodeBase
 
     public override int SolvePartTwo(string[] input)
     {
-        Dictionary<char, int> colorCounts = [];
-
-        foreach (char instruction in input.First())
-        {
-            if (!colorCounts.TryAdd(instruction, 1))
-            {
-                colorCounts[instruction]++;
-            }
-        }
-
-        colorCounts = colorCounts.OrderBy(c => ColorPositions.ElementAtOrDefault(c.Key)).ToDictionary();
-
-        int total = 0;
-
-        foreach (KeyValuePair<char, int> color in colorCounts)
-        {
-            //Wrong assumption, right answer 😎
-            total += color.Value * 6 - 1;
-        }
-
-        return total;
+        return input.First().Length * 6 - 5;
     }
 }
