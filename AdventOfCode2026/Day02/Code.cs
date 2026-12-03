@@ -6,8 +6,8 @@ namespace AdventOfCode2026.Day2;
 internal class Code : CodeBase
 {
     protected override int DayNumber => 2;
-    protected override int ExampleInputPartOneAnswer => 16;
-    protected override int ExampleInputParTwoAnswer => 31;
+    protected override List<int> ExampleInputPartOneAnswer => [16];
+    protected override List<int> ExampleInputPartTwoAnswer => [33];
 
     private readonly ImmutableArray<char> ColorPositions = ['r', 'o', 'y', 'g', 'b', 'v'];
 

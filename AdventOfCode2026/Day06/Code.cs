@@ -3,9 +3,9 @@
 internal class Code : CodeBase
 {
     protected override int DayNumber => 6;
-    protected override int ExampleInputPartOneAnswer => 0;
-    protected override int ExampleInputParTwoAnswer => 0;
-    
+    protected override List<int> ExampleInputPartOneAnswer => [0];
+    protected override List<int> ExampleInputPartTwoAnswer => [0];
+
     public override int SolvePartOne(string[] input)
     {
         return 0;

@@ -3,8 +3,8 @@
 internal class Code : CodeBase
 {
     protected override int DayNumber => 1;
-    protected override int ExampleInputPartOneAnswer => 186276;
-    protected override int ExampleInputParTwoAnswer => 193050;
+    protected override List<int> ExampleInputPartOneAnswer => [186276];
+    protected override List<int> ExampleInputPartTwoAnswer => [193050];
     
     public override int SolvePartOne(string[] input)
     {

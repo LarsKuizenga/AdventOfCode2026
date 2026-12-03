@@ -1,10 +1,12 @@
-﻿namespace AdventOfCode2026;
+﻿using System.Security.Cryptography;
+
+namespace AdventOfCode2026;
 
 internal abstract class CodeBase
 {
     protected abstract int DayNumber { get; }
-    protected abstract int ExampleInputPartOneAnswer { get; }
-    protected abstract int ExampleInputParTwoAnswer { get; }
+    protected abstract List<int> ExampleInputPartOneAnswer { get; }
+    protected abstract List<int> ExampleInputPartTwoAnswer { get; }
 
     public abstract int SolvePartOne(string[] input);
     public abstract int SolvePartTwo(string[] input);
@@ -14,46 +16,48 @@ internal abstract class CodeBase
         string dayNumber = DayNumber < 10 ? '0' + DayNumber.ToString() : DayNumber.ToString();
 
         string[] input = File.ReadAllLines($"../../../Day{dayNumber}/Input.txt");
-        string[] exampleInput = File.ReadAllLines($"../../../Day{dayNumber}/ExampleInput.txt");
-
-        PartOne(exampleInput, input);
-        PartTwo(exampleInput, input);
+        
+        PartOne(dayNumber, input);
+        PartTwo(dayNumber, input);
     }
 
-    public void PartOne(string[] exampleInput, string[] input)
+    public void PartOne(string dayNumber, string[] input)
     {
-        int exampleOutput = SolvePartOne(exampleInput);
+        for (int index = 1; index < ExampleInputPartOneAnswer.Count + 1; index++)
+        {
+            string[] exampleInput = File.ReadAllLines($"../../../Day{dayNumber}/ExampleInput{index}.txt");
 
-        if (ExampleInputPartOneAnswer != exampleOutput)
-        {
-            Console.WriteLine($"Part one example answer did not come out! Expected {ExampleInputPartOneAnswer}, but was {exampleOutput}");
-        }
-        else
-        {
-	        int answer = SolvePartOne(input);
-            Console.WriteLine($"Part one answer: {answer}");
-        }
+            int exampleOutput = SolvePartOne(exampleInput);
+
+            if (ExampleInputPartOneAnswer[index - 1] != exampleOutput)
+            {
+                Console.WriteLine($"Part one example answer did not come out! Expected {ExampleInputPartOneAnswer[index - 1]}, but was {exampleOutput} in example {index}");
+
+                return;
+            }                
+        }     
+
+	    int answer = SolvePartOne(input);
+        Console.WriteLine($"Part one answer: {answer}");
     }
 
-    public void PartTwo(string[] exampleInput, string[] input)
+    public void PartTwo(string dayNumber, string[] input)
     {
-        if (ExampleInputParTwoAnswer == 0)
+        for (int index = 1; index < ExampleInputPartTwoAnswer.Count + 1; index++)
         {
-            Console.WriteLine($"Part two is not yet implemented");
-            
-            return;
+            string[] exampleInput = File.ReadAllLines($"../../../Day{dayNumber}/ExampleInput{index}.txt");
+
+            int exampleOutput = SolvePartTwo(exampleInput);
+
+            if (ExampleInputPartTwoAnswer[index - 1] != exampleOutput)
+            {
+                Console.WriteLine($"Part two example answer did not come out! Expected {ExampleInputPartTwoAnswer[index - 1]}, but was {exampleOutput} in example {index}");
+
+                return;
+            }
         }
 
-        int exampleOutput = SolvePartTwo(exampleInput);
-
-        if (ExampleInputParTwoAnswer != exampleOutput)
-        {
-            Console.WriteLine($"Part two example answer did not come out! Expected {ExampleInputParTwoAnswer}, but was {exampleOutput}");
-        }
-        else
-        {
-            int answer = SolvePartTwo(input);
-            Console.WriteLine($"Part two answer: {answer}");
-        }
+        int answer = SolvePartTwo(input);
+        Console.WriteLine($"Part two answer: {answer}");
     }
 }
