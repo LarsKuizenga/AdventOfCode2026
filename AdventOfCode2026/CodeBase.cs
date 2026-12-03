@@ -1,6 +1,4 @@
-﻿using System.Security.Cryptography;
-
-namespace AdventOfCode2026;
+﻿namespace AdventOfCode2026;
 
 internal abstract class CodeBase
 {

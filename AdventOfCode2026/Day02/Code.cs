@@ -1,5 +1,4 @@
 ﻿using System.Collections.Immutable;
-using System.Drawing;
 
 namespace AdventOfCode2026.Day2;
 
