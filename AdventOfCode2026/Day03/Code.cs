@@ -19,12 +19,16 @@ internal class Code : CodeBase
 
     protected override int SolvePartTwo(string[] input)
     {
-        return 0;
+        Grid grid = new Grid();
+
+        grid.MapTrees(input);
+
+        return grid.CountRotatedSquares();
     }
 
     private class Grid
     {
-        public List<Coords> TreeCoords = [];
+        public List<Position> TreePositions = [];
 
         public void MapTrees(string[] inputLines)
         {
@@ -34,7 +38,7 @@ internal class Code : CodeBase
                 {
                     if (inputLines[rowIndex][columnIndex] == '#')
                     {
-                        TreeCoords.Add(new Coords(columnIndex, rowIndex));
+                        TreePositions.Add(new Position(columnIndex, rowIndex));
                     }
                 }
             }
@@ -44,18 +48,47 @@ internal class Code : CodeBase
         {
             int count = 0;
 
-            foreach(Coords treeCoords in TreeCoords)
+            foreach(Position treePositions in TreePositions)
             {
-                List<Coords> sameRowTrees = TreeCoords.Where(tc => tc.Y == treeCoords.Y && tc.X > treeCoords.X).ToList();
-                List<Coords> sameColumnTrees = TreeCoords.Where(tc => tc.X == treeCoords.X && tc.Y > treeCoords.Y).ToList();
+                List<Position> sameRowTrees = TreePositions.Where(tp => tp.Row == treePositions.Row && tp.Column > treePositions.Column).ToList();
+                List<Position> sameColumnTrees = TreePositions.Where(tp => tp.Column == treePositions.Column && tp.Row > treePositions.Row).ToList();
 
-                foreach (Coords sameRowTree in sameRowTrees)
+                foreach (Position sameRowTree in sameRowTrees)
                 {
-                    int distance = sameRowTree.X - treeCoords.X;
+                    int distance = sameRowTree.Column - treePositions.Column;
 
-                    Coords? bottomLeftCorner = sameColumnTrees.FirstOrDefault(sct => sct.Y > sameRowTree.Y && sct.Y - treeCoords.Y == distance);
+                    Position? bottomLeftCorner = sameColumnTrees.FirstOrDefault(sct => sct.Row > sameRowTree.Row && sct.Row - treePositions.Row == distance);
 
-                    if (bottomLeftCorner is not null && TreeCoords.Any(tc => tc.Y == bottomLeftCorner?.Y && tc.X == sameRowTree.X))
+                    if (bottomLeftCorner is not null && TreePositions.Any(tp => tp.Row == bottomLeftCorner?.Row && tp.Column == sameRowTree.Column))
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
+        }
+
+        public int CountRotatedSquares()
+        {
+            int count = 0;
+
+            foreach (Position treePositions in TreePositions)
+            {
+                List<Position> rightSideTrees = TreePositions.Where(tp => tp.Column > treePositions.Column && tp.Row >= treePositions.Row).ToList();
+
+                foreach(Position rightSideTree in rightSideTrees)
+                {
+                    (int right, int down) steps = (rightSideTree.Column - treePositions.Column, rightSideTree.Row - treePositions.Row);
+
+                    Position? bottomSideTree = TreePositions.FirstOrDefault(tp => tp.Column == rightSideTree.Column - steps.down && tp.Row == rightSideTree.Row + steps.right);
+
+                    if (bottomSideTree is null)
+                    {
+                        continue;
+                    }
+
+                    if (TreePositions.Any(tp => tp.Column == bottomSideTree.Column - steps.right && tp.Row == bottomSideTree.Row - steps.down))
                     {
                         count++;
                     }
@@ -71,15 +104,15 @@ internal class Code : CodeBase
         public bool HasTree { get; set; }
     }
 
-    private class Coords
+    private class Position
     {
-        public int X { get; }
-        public int Y { get; }
+        public int Column { get; }
+        public int Row { get; }
 
-        public Coords(int x, int y)
+        public Position(int x, int y)
         {
-            X = x;
-            Y = y;
+            Column = x;
+            Row = y;
         }       
     }
 }
