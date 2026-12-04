@@ -1,12 +1,14 @@
-﻿namespace AdventOfCode2026.Day1;
+﻿namespace AdventOfCode2026.Day01;
 
 internal class Code : CodeBase
 {
     protected override int DayNumber => 1;
-    protected override List<int> ExampleInputPartOneAnswer => [186276];
-    protected override List<int> ExampleInputPartTwoAnswer => [193050];
-    
-    public override int SolvePartOne(string[] input)
+    protected override List<int> ExampleInputsPartOne => [1];
+    protected override List<int> ExampleInputsPartTwo => [1];
+    protected override List<int> ExampleAnswersPartOne => [186276];
+    protected override List<int> ExampleAnswersPartTwo => [193050];
+
+    protected override int SolvePartOne(string[] input)
     {
         Dictionary<int,int> IdCounts = [];
 
@@ -30,7 +32,7 @@ internal class Code : CodeBase
         return answer;
     }
 
-    public override int SolvePartTwo(string[] input)
+    protected override int SolvePartTwo(string[] input)
     {
         Dictionary<int, int> IdCounts = [];
 

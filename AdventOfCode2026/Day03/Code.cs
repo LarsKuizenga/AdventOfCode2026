@@ -1,12 +1,14 @@
-﻿namespace AdventOfCode2026.Day3;
+﻿namespace AdventOfCode2026.Day03;
 
 internal class Code : CodeBase
 {
     protected override int DayNumber => 3;
-    protected override List<int> ExampleInputPartOneAnswer => [1, 1, 1, 1, 2, 2, 2, 2, 5, 30];
-    protected override List<int> ExampleInputPartTwoAnswer => [-1];
-    
-    public override int SolvePartOne(string[] input)
+    protected override List<int> ExampleInputsPartOne => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    protected override List<int> ExampleInputsPartTwo => [11, 12, 13, 14, 15, 16, 17, 18];
+    protected override List<int> ExampleAnswersPartOne => [1, 1, 1, 1, 2, 2, 2, 2, 5, 30];
+    protected override List<int> ExampleAnswersPartTwo => [1, 1, 1, 1, 6, 6, 5, 196];
+
+    protected override int SolvePartOne(string[] input)
     {
         Grid grid = new Grid();
 
@@ -15,7 +17,7 @@ internal class Code : CodeBase
         return grid.CountSquares();
     }
 
-    public override int SolvePartTwo(string[] input)
+    protected override int SolvePartTwo(string[] input)
     {
         return 0;
     }
@@ -71,8 +73,8 @@ internal class Code : CodeBase
 
     private class Coords
     {
-        public int X { get; set; }
-        public int Y { get; set; }
+        public int X { get; }
+        public int Y { get; }
 
         public Coords(int x, int y)
         {

@@ -1,17 +1,19 @@
-﻿namespace AdventOfCode2026.Day5;
+﻿namespace AdventOfCode2026.Day05;
 
 internal class Code : CodeBase
 {
     protected override int DayNumber => 5;
-    protected override List<int> ExampleInputPartOneAnswer => [0];
-    protected override List<int> ExampleInputPartTwoAnswer => [0];
+    protected override List<int> ExampleInputsPartOne => [0];
+    protected override List<int> ExampleInputsPartTwo => [0];
+    protected override List<int> ExampleAnswersPartOne => [0];
+    protected override List<int> ExampleAnswersPartTwo => [0];
 
-    public override int SolvePartOne(string[] input)
+    protected override int SolvePartOne(string[] input)
     {
         return 0;
     }
 
-    public override int SolvePartTwo(string[] input)
+    protected override int SolvePartTwo(string[] input)
     {
         return 0;
     }

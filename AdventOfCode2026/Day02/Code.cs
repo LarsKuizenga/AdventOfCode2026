@@ -1,16 +1,18 @@
 ﻿using System.Collections.Immutable;
 
-namespace AdventOfCode2026.Day2;
+namespace AdventOfCode2026.Day02;
 
 internal class Code : CodeBase
 {
     protected override int DayNumber => 2;
-    protected override List<int> ExampleInputPartOneAnswer => [16];
-    protected override List<int> ExampleInputPartTwoAnswer => [33];
+    protected override List<int> ExampleInputsPartOne => [1];
+    protected override List<int> ExampleInputsPartTwo => [1];
+    protected override List<int> ExampleAnswersPartOne => [16];
+    protected override List<int> ExampleAnswersPartTwo => [31];
 
     private readonly ImmutableArray<char> ColorPositions = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-    public override int SolvePartOne(string[] input)
+    protected override int SolvePartOne(string[] input)
     {
         int total = 0;
         char currPos = 'r';
@@ -37,7 +39,7 @@ internal class Code : CodeBase
         return total;
     }
 
-    public override int SolvePartTwo(string[] input)
+    protected override int SolvePartTwo(string[] input)
     {
         return input.First().Length * 6 - 5;
     }
