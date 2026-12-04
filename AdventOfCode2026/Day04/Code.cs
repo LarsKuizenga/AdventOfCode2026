@@ -7,11 +7,9 @@ internal class Code : CodeBase
 {
     protected override int DayNumber => 4;
     protected override List<int> ExampleInputsPartOne => [1];
-    protected override List<int> ExampleInputsPartTwo => [0];
+    protected override List<int> ExampleInputsPartTwo => [2];
     protected override List<int> ExampleAnswersPartOne => [16];
-    protected override List<int> ExampleAnswersPartTwo => [0];
-
-    private const string Colors = "roygbv";
+    protected override List<int> ExampleAnswersPartTwo => [16];
 
     protected override int SolvePartOne(string[] input)
     {
@@ -19,31 +17,32 @@ internal class Code : CodeBase
 
         foreach (string line in input)
         {
-            var charGroups = line.GroupBy(c => c);
-
-            if (charGroups.Count() == 1 || (charGroups.Count() == 2 && charGroups.Any(g => g.Key == '?')))
-            {
-                count++;
-
-                continue;
-            }
-
-            string trimmedLine = line.Trim('?');
-
-            if (trimmedLine.GroupBy(c => c).Count() == trimmedLine.Length)
-            {
-                count += trimmedLine.Length;
-
-                continue;
-            }
-
-            count += GetCount(trimmedLine);
+            count += GetCount(line);
         }
 
         return count;
     }
 
-    private static int GetCount(string trimmedLine)
+    private static int GetCount(string line)
+    {
+        var charGroups = line.GroupBy(c => c);
+
+        if (charGroups.Count() == 1 || (charGroups.Count() == 2 && charGroups.Any(g => g.Key == '?')))
+        {
+            return 1;
+        }
+
+        string trimmedLine = line.Trim('?');
+
+        if (trimmedLine.GroupBy(c => c).Count() == trimmedLine.Length)
+        {
+            return trimmedLine.Length;
+        }
+
+        return GetTrimmedCount(trimmedLine);
+    }
+
+    private static int GetTrimmedCount(string trimmedLine)
     {
         for (int sequenceLength = 2; sequenceLength < trimmedLine.Length; sequenceLength++)
         {
@@ -109,6 +108,6 @@ internal class Code : CodeBase
 
     protected override int SolvePartTwo(string[] input)
     {
-        return 0;
+        return GetCount(string.Join("", input));
     }
 }
