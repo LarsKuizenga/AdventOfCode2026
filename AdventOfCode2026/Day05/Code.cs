@@ -7,9 +7,11 @@ internal class Code : CodeBase
 {
     protected override int DayNumber => 5;
     protected override List<int> ExampleInputsPartOne => [1];
-    protected override List<int> ExampleInputsPartTwo => [0];
+    protected override List<int> ExampleInputsPartTwo => [1];
     protected override List<int> ExampleAnswersPartOne => [4268];
-    protected override List<int> ExampleAnswersPartTwo => [0];
+    protected override List<int> ExampleAnswersPartTwo => [35332647];
+
+    private int Total = 0;
 
     protected override int SolvePartOne(string[] input)
     {
@@ -31,6 +33,44 @@ internal class Code : CodeBase
 
     protected override int SolvePartTwo(string[] input)
     {
+        int total = 0;
+
+        List<Button> buttons = ParseNumbers(input.First());
+
+        for (int target = 1; target < 10000; target++)
+        {
+            total += PressRecursively(buttons, 0, target);
+        }
+
+        Console.WriteLine(Total.ToString("#,###"));
+
+        return total;
+    }
+
+    private int PressRecursively(List<Button> buttons, int number, int target)
+    {
+        foreach (Button button in buttons)
+        {
+            number = button.Press(number);
+
+            Total++;
+
+            if (number == target)
+            {
+                return target;
+            }
+
+            if (number > 9999)
+            {
+                return 0;
+            }
+
+            if (target == PressRecursively(buttons, number, target))
+            {
+                return target;
+            }
+        }
+
         return 0;
     }
 
@@ -145,6 +185,11 @@ internal class Code : CodeBase
                     break;
                 case Instruction.Divide:
                     number /= Number!.Value;
+
+                    if (number == 9)
+                    {
+                    }
+
                     break;
                 case Instruction.Replace:
                     {
@@ -161,8 +206,8 @@ internal class Code : CodeBase
                     break;
                 case Instruction.ToOctal:
                     {
-                        var quotient = number;
-                        var remainder = 0;
+                        int quotient = number;
+                        int remainder;
 
                         StringBuilder sb = new StringBuilder();
 
