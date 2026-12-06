@@ -1,7 +1,4 @@
-﻿using System.Drawing;
-using System.Text.RegularExpressions;
-
-namespace AdventOfCode2026.Day04;
+﻿namespace AdventOfCode2026.Day04;
 
 internal class Code : CodeBase
 {

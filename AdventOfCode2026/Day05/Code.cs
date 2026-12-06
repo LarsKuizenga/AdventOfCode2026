@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Diagnostics;
+using System.Text;
 
 namespace AdventOfCode2026.Day05;
 
@@ -12,18 +13,20 @@ internal class Code : CodeBase
 
     protected override int SolvePartOne(string[] input)
     {
-        int count = 0;
-
         List<Button> buttons = ParseNumbers(input.First());
 
         List<List<Button>> combinations = FindCombinations(buttons);
 
+        List<int> solutions = [];
+
         foreach (List<Button> combination in combinations)
         {
-            count += SolveCombination(combination);
+            solutions.Add(SolveCombination(combination));
         }
 
-        return count;
+        solutions = solutions.Distinct().ToList();
+
+        return solutions.Sum();
     }
 
     protected override int SolvePartTwo(string[] input)
@@ -93,9 +96,7 @@ internal class Code : CodeBase
     {
         List<List<Button>> combinations = [];
 
-        List<Button> startingNumbers = buttons.Where(b => b.Instruction == Instruction.Append).ToList();
-
-        foreach (Button startingButton in startingNumbers)
+        foreach (Button startingButton in buttons)
         {
             combinations.Add([startingButton]);
 
@@ -115,9 +116,9 @@ internal class Code : CodeBase
 
     private int SolveCombination(List<Button> combination)
     {
-        int number = combination[0].Number!.Value;
+        int number = 0;
 
-        foreach (Button button in combination[1..])
+        foreach (Button button in combination)
         {
             number = button.Press(number);
         }
@@ -125,6 +126,7 @@ internal class Code : CodeBase
         return number;
     }
 
+    [DebuggerDisplay("{Instruction} {Number} {ToNumber}")]
     private class Button
     {
         public Instruction Instruction { get; set; }
@@ -139,16 +141,10 @@ internal class Code : CodeBase
                     number = int.Parse(number.ToString() + Number!.Value.ToString());
                     break;
                 case Instruction.Multiply:
-                    number *= number;
+                    number *= Number!.Value;
                     break;
                 case Instruction.Divide:
-                    {
-                        if (number > 0)
-                        {
-                            number /= number;
-                        }
-                    }
-
+                    number /= Number!.Value;
                     break;
                 case Instruction.Replace:
                     {
@@ -165,18 +161,21 @@ internal class Code : CodeBase
                     break;
                 case Instruction.ToOctal:
                     {
-                        string numberString = number.ToString();
+                        var quotient = number;
+                        var remainder = 0;
 
-                        int total = 0;
+                        StringBuilder sb = new StringBuilder();
 
-                        for (int index = 0; index < numberString.Length; index++)
+                        do
                         {
-                            string numberChar = numberString.Substring(numberString.Length - 1 - index, 1);
+                            remainder = quotient % 8;
+                            quotient /= 8;
 
-                            total += (int)Math.Pow(8, index) * int.Parse(numberChar) + total;
+                            sb.Insert(0, char.Parse(remainder!.ToString()!));
                         }
+                        while (quotient != 0);
 
-                        number = total;
+                        number = int.Parse(sb.ToString());
                     }
 
                     break;
